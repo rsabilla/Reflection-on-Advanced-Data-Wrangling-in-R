@@ -1,0 +1,318 @@
+---
+title: "M06-Reflection Essay-Advanced Data Wrangling"
+author: "Ron Sabilla"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-expand: 2
+    toc-location: right-body
+    toc-title: "Contents"
+    number-sections: true
+    code-link: true
+    code-fold: show
+    code-tools: true
+    code-overflow: wrap
+    theme: cosmo
+    highlight-style: github
+    df-print: paged
+    embed-resources: true
+editor: visual
+execute:
+  freeze: auto
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(gt)
+```
+
+# RevealJS Presentation {#sec-revealjs}
+
+## Impressions and Capabilities {#sec-impressions}
+
+> *"RevealJS turns a plain Quarto file into a fully interactive, web-ready presentation — no PowerPoint required."*
+
+Honestly, RevealJS was one of the more impressive things I have learned in this course so far. Before this module, I always just defaulted to PowerPoint or Google Slides whenever I needed to present something. After going through the Step 1 materials, I realized how much more RevealJS can do — especially for people in a data or marketing analytics field where you want your visuals and code to actually live inside the presentation rather than being screenshots.
+
+Some of the capabilities that stood out to me:
+
+- **Slide transitions and animations** — you can customize how slides enter and exit, which makes the presentation feel a lot more polished and intentional.
+- **Code highlighting** — you can display R or Python code with syntax highlighting directly on the slide, which is huge for a data science audience.
+- **Incremental reveals** — bullet points or fragments can appear one at a time, which helps control the flow of a presentation and keeps the audience focused.
+- **Speaker notes** — you can add notes that only show in presenter mode, just like PowerPoint, which makes it practical for real presentations.
+- **Nested slides** — RevealJS supports both horizontal and vertical navigation, so you can organize content in a two-dimensional structure, which is something PPT simply cannot do.
+- **Web-based and shareable** — because it renders as an HTML file, you can publish it online and share a link instead of sending a file.
+
+::: {.callout-tip title="Key Advantage"}
+Since RevealJS is built inside Quarto, your charts, tables, and code are all reproducible and live — meaning if your data changes, you just re-render and the entire presentation updates automatically.
+:::
+
+## RevealJS vs. PowerPoint {#sec-comparison}
+
+::: panel-tabset
+### Strengths of RevealJS
+
+- Fully reproducible — charts and tables update automatically when data changes
+- Code and output live on the same slide
+- Published as a URL — no file attachments needed
+- Highly customizable with CSS and themes
+- Free and open source
+- Works in any browser on any device
+
+### Weaknesses of RevealJS
+
+- Steeper learning curve compared to drag-and-drop PPT
+- Less intuitive for people not comfortable with code or markdown
+- Fewer built-in design templates out of the box
+- Collaboration is harder — PPT has real-time co-editing in Google Slides or Office 365
+- Some clients or professors may specifically require a .pptx file
+
+### When I Would Use Each
+
+I would use **RevealJS** when presenting to a technical audience, sharing results from an R analysis, or publishing something online where a shareable link is more practical than a file. I would stick with **PowerPoint** when the audience expects a traditional format, when collaboration is needed, or when the presentation is more design-heavy with custom graphics and layouts that are easier to build visually.
+:::
+
+| Feature                 | RevealJS | PowerPoint |
+|-------------------------|----------|------------|
+| Reproducible charts     | ✓        | ✗          |
+| Live code on slides     | ✓        | ✗          |
+| Shareable via URL       | ✓        | ✗          |
+| Drag-and-drop design    | ✗        | ✓          |
+| Real-time collaboration | ✗        | ✓          |
+| Industry familiarity    | Low      | High       |
+
+: RevealJS vs. PowerPoint Comparison
+
+------------------------------------------------------------------------
+
+# My RevealJS Presentation {#sec-mypres}
+
+## Presentation Link and Overview {#sec-link}
+
+::: {.callout-note title="Published Presentation"}
+**Link:** <https://yourusername.github.io/your-repo/M06/presentation.html>
+
+*(Replace with your actual GitHub Pages URL after publishing)*
+:::
+
+For my RevealJS presentation, I created a short slide deck focused on the **LAfirethrifts** store concept — the thrift store idea I have been developing throughout the course. The presentation covers the store's target audience, product assortment strategy, and how the concept connects back to themes of sustainability and anti-fast fashion culture. I included a reproducible chart showing a simulated breakdown of product categories and their price ranges to give the audience a visual sense of the assortment.[^1]
+
+[^1]: The chart was built using `ggplot2` inside the Quarto presentation file, meaning it renders directly from the data rather than being a static image.
+
+## Reproducible Chart {#sec-chart}
+
+Below is the chart I included in my RevealJS presentation. It shows the simulated price distribution across the four product categories at LAfirethrifts.
+
+```{r}
+#| label: fig-prices
+#| fig-cap: "Simulated Price Distribution by Product Category at LAfirethrifts"
+#| fig-alt: "Bar chart showing average prices for Clothing, Shoes, Accessories, and Hats at LAfirethrifts"
+#| code-fold: show
+
+product_data <- tibble(
+  category = c("Jackets", "Sweatshirts", "Shoes", "Accessories", "Hats"),
+  avg_price = c(45, 32, 55, 18, 22),
+  num_items = c(4, 4, 0, 0, 0)
+)
+
+ggplot(product_data, aes(x = reorder(category, avg_price), y = avg_price, fill = category)) +
+  geom_col(width = 0.6, show.legend = FALSE) +
+  geom_text(aes(label = paste0("$", avg_price)), hjust = -0.2, size = 4) +
+  coord_flip() +
+  scale_fill_manual(values = c("#2c3e50", "#34495e", "#7f8c8d", "#95a5a6", "#bdc3c7")) +
+  labs(
+    title = "Average Price by Category",
+    subtitle = "LAfirethrifts — Current Inventory",
+    x = NULL,
+    y = "Average Price (USD)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold"),
+    panel.grid.major.y = element_blank()
+  ) +
+  expand_limits(y = 70)
+```
+
+## What I Learned {#sec-learned}
+
+Going through the process of building a RevealJS presentation was a lot more educational than I expected. The biggest thing I took away is that **presentation and analysis can live in the same file** — which is something I never thought about before this course. In the past, I would run my analysis in R, copy the chart into PowerPoint, and then if the data changed, I would have to redo everything manually. With RevealJS, if the data updates, I just re-render the file and everything is current.
+
+I also learned that the presentation format forces you to be concise. Slides have limited space, so you really have to think about what is the most important thing to communicate on each one. That constraint actually made me think more carefully about the story I was trying to tell, which is a skill that transfers to any kind of communication.
+
+------------------------------------------------------------------------
+
+# Advanced Data Wrangling {#sec-wrangling}
+
+## Overview {#sec-wrangle-overview}
+
+The Step 3 lecture covered advanced data wrangling concepts, with a focus on joining relational datasets, reshaping data, and applying specialized transformation functions. Below I have picked three functions from three different categories and walk through when to use each one with a working code example.
+
+------------------------------------------------------------------------
+
+## Function 1 — `left_join()` (Relational Joins) {#sec-leftjoin}
+
+### When to Use It
+
+`left_join()` is used when you want to combine two data frames and keep **all rows from the left table**, regardless of whether there is a match in the right table. This is one of the most common joins in real data work because you usually have a primary dataset you want to enrich with additional information from a second source — and you don't want to lose any rows from the original.
+
+A good example is matching a customer table with a purchases table. If some customers have never made a purchase, a regular inner join would drop them. A left join keeps them in and fills in `NA` for the purchase columns.
+
+### Code Example
+
+```{r}
+#| label: left-join-example
+#| code-fold: show
+
+# Customer table
+customers <- tibble(
+  customer_id = c("C001", "C002", "C003", "C004"),
+  name        = c("Alex", "Jordan", "Morgan", "Taylor"),
+  region      = c("West", "East", "West", "South")
+)
+
+# Purchase table — C004 has no purchase
+purchases <- tibble(
+  customer_id    = c("C001", "C002", "C003"),
+  total_spent    = c(120.50, 85.00, 210.75),
+  num_orders     = c(3, 2, 5)
+)
+
+# Left join — keeps all customers even if no purchase record
+result <- customers |>
+  left_join(purchases, by = "customer_id")
+
+result
+```
+
+**Interpretation:** Taylor (C004) is kept in the result with `NA` values for `total_spent` and `num_orders` because they have no purchase record yet. This is exactly what we want — we still know they are a customer, we just know they haven't bought anything yet. An `inner_join()` would have silently dropped Taylor from the output.
+
+------------------------------------------------------------------------
+
+## Function 2 — `pivot_longer()` (Reshaping) {#sec-pivot}
+
+### When to Use It
+
+`pivot_longer()` is used to convert a **wide format** data frame into a **long format** one. Wide format has one row per observation with many columns, while long format has multiple rows per observation with fewer columns. Long format is almost always what `ggplot2` and most modeling functions expect, so this transformation comes up constantly in data preparation.
+
+A common use case is when you have monthly sales data stored as separate columns (Jan, Feb, Mar…) and you need to convert them into a single `month` column and a single `sales` column for visualization.
+
+### Code Example
+
+```{r}
+#| label: pivot-longer-example
+#| code-fold: show
+
+# Wide format — one row per store, columns for each month
+sales_wide <- tibble(
+  store   = c("Store A", "Store B", "Store C"),
+  Jan     = c(4200, 3100, 5500),
+  Feb     = c(3900, 2800, 5100),
+  Mar     = c(4800, 3600, 6200)
+)
+
+sales_wide
+
+# Pivot to long format
+sales_long <- sales_wide |>
+  pivot_longer(
+    cols      = Jan:Mar,
+    names_to  = "month",
+    values_to = "sales"
+  )
+
+sales_long
+```
+
+```{r}
+#| label: fig-pivot-plot
+#| fig-cap: "Monthly Sales by Store after pivoting to long format"
+#| code-fold: show
+
+ggplot(sales_long, aes(x = month, y = sales, color = store, group = store)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  labs(
+    title = "Monthly Sales by Store",
+    x     = "Month",
+    y     = "Sales ($)",
+    color = "Store"
+  ) +
+  theme_minimal(base_size = 13)
+```
+
+**Interpretation:** The wide format is easy for a human to read in a spreadsheet, but `ggplot2` needs long format to map aesthetics properly. `pivot_longer()` is what bridges that gap. Without it, plotting this data would require a lot of messy manual work.
+
+------------------------------------------------------------------------
+
+## Function 3 — `case_when()` (Conditional Transformation) {#sec-casewhen}
+
+### When to Use It
+
+`case_when()` is the tidyverse version of a multi-condition `if/else` statement. It is used inside `mutate()` when you need to create a new variable based on multiple conditions. It is much cleaner and more readable than nested `ifelse()` calls, especially when there are three or more conditions.
+
+A great use case is segmenting customers into groups based on a numeric variable — for example, bucketing customers into loyalty tiers based on how much they spent.
+
+### Code Example
+
+```{r}
+#| label: case-when-example
+#| code-fold: show
+
+# Customer spend data
+spend_data <- tibble(
+  customer_id  = paste0("C00", 1:8),
+  total_spent  = c(15, 85, 220, 450, 12, 310, 175, 95)
+)
+
+# Use case_when to assign loyalty tiers
+spend_data <- spend_data |>
+  mutate(
+    loyalty_tier = case_when(
+      total_spent >= 300            ~ "Platinum",
+      total_spent >= 150            ~ "Gold",
+      total_spent >= 75             ~ "Silver",
+      TRUE                          ~ "Bronze"
+    )
+  )
+
+spend_data
+```
+
+```{r}
+#| label: fig-tiers
+#| fig-cap: "Customer Count by Loyalty Tier"
+#| code-fold: show
+
+spend_data |>
+  count(loyalty_tier) |>
+  mutate(loyalty_tier = factor(loyalty_tier,
+                                levels = c("Bronze", "Silver", "Gold", "Platinum"))) |>
+  ggplot(aes(x = loyalty_tier, y = n, fill = loyalty_tier)) +
+  geom_col(width = 0.5, show.legend = FALSE) +
+  geom_text(aes(label = n), vjust = -0.5, size = 4.5) +
+  scale_fill_manual(values = c("#cd7f32", "#c0c0c0", "#ffd700", "#a0b2c0")) +
+  labs(
+    title = "Customers by Loyalty Tier",
+    x     = "Tier",
+    y     = "Number of Customers"
+  ) +
+  theme_minimal(base_size = 13)
+```
+
+**Interpretation:** `case_when()` makes the segmentation logic easy to read and easy to update. The `TRUE ~ "Bronze"` at the end acts as the catch-all default — any customer that doesn't meet the higher conditions gets assigned Bronze. This is the kind of transformation that would be painful to write with nested `ifelse()` calls, and `case_when()` makes it clean and maintainable.
+
+------------------------------------------------------------------------
+
+# Appendix {#sec-appendix .appendix}
+
+## GitHub Links {#sec-github}
+
+- QMD File: <https://github.com/yourusername/your-repo/blob/main/M06/Sabilla-Ron-M06-Reflection-Essay-Adv-Data-Wrangling.qmd>
+- GitHub Page (Rendered HTML): <https://yourusername.github.io/your-repo/M06/Sabilla-Ron-M06-Reflection-Essay-Adv-Data-Wrangling.html>
